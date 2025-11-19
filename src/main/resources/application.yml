@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: AI-Company
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    name: mysql
+    url: jdbc:mysql://gz-cdb-c1i31ezx.sql.tencentcdb.com:63299/ai_company?useSSL=false&serverTimezone=Asia/Shanghai&autoReconnect=true&failOverReadOnly=false&maxReconnects=10&connectTimeout=30000&socketTimeout=60000&tcpKeepAlive=true
+    username: root
+    password: swx@20240301
+  ai:
+    openai:
+      base-url: https://api.deepseek.com/v1
+      api-key: sk-d82023b66c3a4b4ea3c23434841e9114
+      chat:
+        options:
+          temperature: 0.7
+          model: deepseek-chat
+
+    zhipuai:
+      api-key: 1a9e654a004adf8b1791414be69431d4.M9TMB5SJSGNXCveu
+      base-url: https://open.bigmodel.cn/api/paas/
+      chat:
+        options:
+          model: glm-4v-flash
+          temperature: 0.7
+logging:
+  level:
+    org:
+      springframework:
+        web:
+          DEBUG
+server:
+  port: 8877
+  error:
+    include-stacktrace: always   # 返回给前端也带栈
+    include-message: always
+
